@@ -180,38 +180,6 @@ export function SafetyAndFooter() {
                 Buy on pump.fun
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
-              <a
-                href={PROTOCOL_CONFIG.links.dexscreenerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#1F2632] bg-[#0D1016] px-3.5 py-2 text-[#C6D0DF] transition-colors hover:border-[#344055] hover:text-white"
-              >
-                Dexscreener
-              </a>
-              <a
-                href={PROTOCOL_CONFIG.links.solscanChamberUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#1F2632] bg-[#0D1016] px-3.5 py-2 text-[#C6D0DF] transition-colors hover:border-[#344055] hover:text-white"
-              >
-                Solscan Vault
-              </a>
-              <a
-                href={PROTOCOL_CONFIG.links.twitterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#1F2632] bg-[#0D1016] px-3.5 py-2 text-[#C6D0DF] transition-colors hover:border-[#344055] hover:text-white"
-              >
-                X / Twitter
-              </a>
-              <a
-                href={PROTOCOL_CONFIG.links.telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-[#1F2632] bg-[#0D1016] px-3.5 py-2 text-[#C6D0DF] transition-colors hover:border-[#344055] hover:text-white"
-              >
-                Telegram
-              </a>
             </div>
           </div>
 
