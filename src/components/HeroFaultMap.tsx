@@ -9,7 +9,6 @@ import {
   Flame,
   Maximize2,
   Minus,
-  MousePointerClick,
   Plus,
   Zap,
 } from "lucide-react";
@@ -954,7 +953,7 @@ export function HeroFaultMap({
       />
 
       {/* Foreground Hero Content + Interactive Controls */}
-      <div className="relative z-10 mx-auto flex min-h-[85vh] max-w-7xl flex-col justify-between px-4 pt-12 pb-20 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex min-h-[85vh] max-w-7xl flex-col justify-center px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* Left Editorial Column with crisp entrance motion */}
           <motion.div
@@ -964,7 +963,7 @@ export function HeroFaultMap({
             className="lg:col-span-6 xl:col-span-6"
           >
             {/* Status Pill */}
-            <div className="mb-5 inline-flex items-center gap-2.5 rounded border border-[#1F2632] bg-[#0B0E13]/90 px-3 py-1.5 backdrop-blur-sm">
+            <div className="mb-7 inline-flex items-center gap-2.5 rounded border border-[#1F2632] bg-[#0B0E13]/90 px-3.5 py-1.5 backdrop-blur-sm">
               <span
                 className={`h-2 w-2 rounded-full ${
                   telemetry.phase === "CRITICAL"
@@ -978,20 +977,20 @@ export function HeroFaultMap({
             </div>
 
             {/* Two-tone Display Headline */}
-            <h1 className="font-display text-4xl font-bold leading-[1.03] tracking-tight text-[#F3F6FA] sm:text-5xl lg:text-[58px]">
+            <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-[#F3F6FA] sm:text-5xl lg:text-[60px]">
               <span className="block">{PROTOCOL_CONFIG.taglinePrimary}</span>
-              <span className="mt-1 block text-[#E2FF32]">
+              <span className="mt-1.5 block text-[#E2FF32]">
                 {PROTOCOL_CONFIG.taglineAccent}
               </span>
             </h1>
 
             {/* Crisp plain-English pitch */}
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B2BECE] sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#B2BECE] sm:text-lg">
               {PROTOCOL_CONFIG.description}
             </p>
 
-            {/* Primary CTA + CA Copy Pill */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            {/* Primary CTA + Optional CA Copy Pill */}
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
               <a
                 href={PROTOCOL_CONFIG.links.buyUrl}
                 target="_blank"
@@ -1034,13 +1033,13 @@ export function HeroFaultMap({
             </div>
 
             {/* Interactive Quick-Play Trigger Bar */}
-            <div className="mt-7 max-w-xl rounded border border-[#1F2632] bg-[#0B0E13]/88 p-3.5 backdrop-blur-sm">
+            <div className="mt-10 max-w-xl rounded border border-[#1F2632] bg-[#0B0E13]/88 p-4 backdrop-blur-sm">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7F8CA1]">
                     Interactive Live Fault Controls
                   </div>
-                  <div className="mt-0.5 font-mono text-xs text-[#D5DFEC]">
+                  <div className="mt-1 font-mono text-xs text-[#D5DFEC]">
                     Stress:{" "}
                     <span
                       className={
@@ -1080,18 +1079,10 @@ export function HeroFaultMap({
               </div>
 
               {lastQuakeBanner && (
-                <div className="mt-2.5 border-t border-[#1F2632] pt-2 font-mono text-[11px] text-[#E2FF32]">
+                <div className="mt-3 border-t border-[#1F2632] pt-2.5 font-mono text-[11px] text-[#E2FF32]">
                   &gt; {lastQuakeBanner}
                 </div>
               )}
-            </div>
-
-            {/* Interactive hint */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-[#727F94]">
-              <span className="inline-flex items-center gap-1.5 text-[#38F2D1]/90">
-                <MousePointerClick className="h-3.5 w-3.5" />
-                Move cursor or click map to fire seismic shockwaves
-              </span>
             </div>
           </motion.div>
 
