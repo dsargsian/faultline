@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   title: "FAULTLINE ($FAULT) — Every Sell Builds Pressure. Every Break Fires Back.",
   description:
     "An autonomous Solana seismic fee engine. Trading fees charge an on-chain Fault Chamber. Red candles build tectonic stress until the fault snaps — buying back, burning half, paying dip-buyers, and locking a rising Bedrock floor.",
+  icons: {
+    icon: "/brand/x-pfp.png",
+    apple: "/brand/x-pfp.png",
+  },
   openGraph: {
     url: "https://thefaultline.xyz",
     siteName: "FAULTLINE",
@@ -35,11 +39,20 @@ export const metadata: Metadata = {
     description:
       "Solana seismic creator-fee engine: automated buyback & burn ruptures, Aftershock rewards for dip-buyers, and a permanent Bedrock floor.",
     type: "website",
+    images: [
+      {
+        url: "/brand/x-banner-16x9-og.jpg",
+        width: 1408,
+        height: 768,
+        alt: "FAULTLINE ($FAULT) — Every Sell Builds Pressure. Every Break Fires Back.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "FAULTLINE ($FAULT)",
     description: "Every Sell Builds Pressure. Every Break Fires Back.",
+    images: ["/brand/x-banner-16x9-og.jpg"],
   },
 };
 
