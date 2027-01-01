@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-basalt: #07080a;
+  --color-slate-deep: #0e1116;
+  --color-slate-elevated: #141922;
+  --color-fracture: #1f2632;
+  --color-sulfur: #e2ff32;
+  --color-crimson: #ff3b5c;
+  --color-quartz: #38f2d1;
+  --color-ink: #f3f6fa;
+  --color-muted: #8592a6;
+
+  --font-display: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #07080a;
+  color: #f3f6fa;
+}
+
+body {
+  background-color: #07080a;
+  color: #f3f6fa;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle seismic survey grid backdrop */
+.seismic-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accrete-inspired diagonal technical hatch for "Market Hype" segments */
+.hype-hatch {
+  background-color: #12161e;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.09) 0px,
+    rgba(255, 255, 255, 0.09) 2px,
+    transparent 2px,
+    transparent 9px
+  );
+}
+
+/* Tactile instrument corners */
+.instrument-panel {
+  background: linear-gradient(180deg, rgba(16, 20, 27, 0.92) 0%, rgba(11, 13, 18, 0.96) 100%);
+  border: 1px solid #1f2632;
+}
+
+/* Custom range slider for Bedrock Calculator */
+input[type="range"].seismic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #1a212d;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].seismic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #e2ff32;
+  border: 2px solid #07080a;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(226, 255, 50, 0.45);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].seismic-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].seismic-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #e2ff32;
+  border: 2px solid #07080a;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(226, 255, 50, 0.45);
+}
+
+/* Micro-shake keyframe when a quake fires */
+@keyframes seismicShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-4px, 2px, 0); }
+  30% { transform: translate3d(4px, -2px, 0); }
+  45% { transform: translate3d(-3px, -1px, 0); }
+  60% { transform: translate3d(3px, 2px, 0); }
+  75% { transform: translate3d(-2px, 0, 0); }
+}
+
+.animate-seismic-shake {
+  animation: seismicShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Subtle custom scrollbars for telemetry logs */
+.telemetry-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.telemetry-scroll::-webkit-scrollbar-track {
+  background: #0a0c10;
+}
+
+.telemetry-scroll::-webkit-scrollbar-thumb {
+  background: #232c3b;
+  border-radius: 3px;
+}
+
+.telemetry-scroll::-webkit-scrollbar-thumb:hover {
+  background: #364358;
+}
