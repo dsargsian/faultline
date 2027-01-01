@@ -95,8 +95,6 @@ export function HeroFaultMap({
     active: false,
     speed: 0,
   });
-  const seismoBufferRef = useRef<number[]>(Array(160).fill(0));
-  const seismoEnergyRef = useRef<number>(0.18);
   const shakeImpulseRef = useRef<number>(0);
   const tagIdRef = useRef<number>(1);
   const cooldownTicksRef = useRef<number>(0);
@@ -197,7 +195,6 @@ export function HeroFaultMap({
         maxLife: 220,
       });
 
-      seismoEnergyRef.current = 1.0;
       shakeImpulseRef.current = 1.0;
       setShaking(true);
       setLastQuakeBanner(
@@ -270,7 +267,6 @@ export function HeroFaultMap({
         life: 0,
         maxLife: 150,
       });
-      seismoEnergyRef.current = Math.min(0.88, seismoEnergyRef.current + 0.38);
 
       let shouldRupture = false;
       onUpdateTelemetry((prev) => {
@@ -322,13 +318,6 @@ export function HeroFaultMap({
       const dy = ny - mouseRef.current.y;
       const spd = Math.min(35, Math.hypot(dx, dy));
       mouseRef.current = { x: nx, y: ny, active: true, speed: spd };
-      // Fast cursor sweep excites the live seismograph subtly
-      if (spd > 10) {
-        seismoEnergyRef.current = Math.min(
-          0.75,
-          seismoEnergyRef.current + spd * 0.004
-        );
-      }
     },
     []
   );
@@ -369,7 +358,6 @@ export function HeroFaultMap({
         }
       );
       blastParticles(rx, ry, 240, 7.2);
-      seismoEnergyRef.current = Math.min(0.95, seismoEnergyRef.current + 0.45);
       shakeImpulseRef.current = Math.max(shakeImpulseRef.current, 0.35);
     },
     [blastParticles]
@@ -419,7 +407,6 @@ export function HeroFaultMap({
           life: 0,
           maxLife: 130,
         });
-        seismoEnergyRef.current = Math.min(0.65, seismoEnergyRef.current + 0.16);
 
         onUpdateTelemetry((prev) => {
           const feeSol = buySol * 0.01;
@@ -482,7 +469,7 @@ export function HeroFaultMap({
       const arr: TectonicParticle[] = [];
       for (let i = 0; i < count; i++) {
         const x = Math.random() * w;
-        const y = Math.random() * (h - 56);
+        const y = Math.random() * h;
         // Determine which tectonic plate side of the diagonal fault line the particle belongs to
         const faultLineY = h * (0.98 - (x / Math.max(1, w)) * 0.88);
         const plate: 1 | -1 = y < faultLineY ? 1 : -1;
@@ -695,8 +682,8 @@ export function HeroFaultMap({
 
         if (p.x < -10) p.x = w + 10;
         if (p.x > w + 10) p.x = -10;
-        if (p.y < -10) p.y = h - 56;
-        if (p.y > h - 54) p.y = -10;
+        if (p.y < -10) p.y = h + 10;
+        if (p.y > h + 10) p.y = -10;
 
         // Draw particle with velocity streak when energized
         const speed = Math.hypot(p.vx, p.vy);
@@ -920,62 +907,12 @@ export function HeroFaultMap({
       ctx.fillStyle = leftFade;
       ctx.fillRect(0, 0, w * 0.6, h);
 
-      // 9. Live Scrolling Seismograph Strip pinned to bottom
-      const stripH = 54;
-      const stripY = h - stripH;
-      ctx.fillStyle = "rgba(7, 8, 10, 0.86)";
-      ctx.fillRect(0, stripY, w, stripH);
-      ctx.strokeStyle = "rgba(31, 38, 50, 0.95)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, stripY);
-      ctx.lineTo(w, stripY);
-      ctx.stroke();
-
-      const baseNoise = 0.07 + (pressure / 100) * 0.24;
-      seismoEnergyRef.current = Math.max(
-        baseNoise,
-        seismoEnergyRef.current * 0.955
-      );
-      const sample =
-        (Math.sin(time * 38) * 0.55 +
-          Math.sin(time * 73) * 0.3 +
-          (Math.random() - 0.5) * 0.65) *
-        seismoEnergyRef.current;
-
-      const buf = seismoBufferRef.current;
-      buf.shift();
-      buf.push(sample);
-
-      const midY = stripY + stripH / 2;
-      ctx.strokeStyle = "rgba(133, 146, 166, 0.16)";
-      ctx.beginPath();
-      ctx.moveTo(0, midY);
-      ctx.lineTo(w, midY);
-      ctx.stroke();
-
-      ctx.beginPath();
-      const stepX = w / (buf.length - 1);
-      for (let i = 0; i < buf.length; i++) {
-        const px = i * stepX;
-        const py = midY + buf[i] * (stripH * 0.44);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.strokeStyle = isCritical ? "#FF3B5C" : "#E2FF32";
-      ctx.lineWidth = 1.7;
-      ctx.stroke();
-
-      ctx.font = '500 10px "IBM Plex Mono", monospace';
-      ctx.fillStyle = "#8592A6";
-      ctx.textAlign = "left";
-      ctx.fillText(
-        `SEISMOGRAPH // CH-01 SOL // PRESSURE ${Math.round(pressure)}% // ${
-          mouse.active ? "CURSOR SHEAR ACTIVE" : "MOVE OR CLICK TO DISTURB FIELD"
-        }`,
-        16,
-        stripY + 16
-      );
+      // Subtle bottom edge fade into telemetry bar
+      const bottomFade = ctx.createLinearGradient(0, h - 64, 0, h);
+      bottomFade.addColorStop(0, "rgba(7, 8, 10, 0)");
+      bottomFade.addColorStop(1, "rgba(7, 8, 10, 0.85)");
+      ctx.fillStyle = bottomFade;
+      ctx.fillRect(0, h - 64, w, 64);
 
       animId = requestAnimationFrame(render);
     };
@@ -1036,9 +973,7 @@ export function HeroFaultMap({
                 }`}
               />
               <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#C6D0DF]">
-                {PROTOCOL_CONFIG.isLive
-                  ? PROTOCOL_CONFIG.liveLabel
-                  : PROTOCOL_CONFIG.launchedLabel}
+                {PROTOCOL_CONFIG.statusLabel}
               </span>
             </div>
 
@@ -1067,25 +1002,27 @@ export function HeroFaultMap({
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
 
-              <button
-                type="button"
-                onClick={handleCopyCa}
-                className="inline-flex items-center gap-2.5 rounded border border-[#273142] bg-[#0B0E13]/90 px-4 py-3 font-mono text-xs text-[#D5DFEC] transition-colors hover:border-[#41516B] hover:text-white cursor-pointer"
-              >
-                <span className="text-[#78859A]">CA</span>
-                <span>{PROTOCOL_CONFIG.contractDisplayShort}</span>
-                {copied ? (
-                  <span className="inline-flex items-center gap-1 text-[#38F2D1]">
-                    <Check className="h-3.5 w-3.5" />
-                    Copied
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-[#8592A6]">
-                    <Copy className="h-3.5 w-3.5" />
-                    Copy
-                  </span>
-                )}
-              </button>
+              {PROTOCOL_CONFIG.contractAddress ? (
+                <button
+                  type="button"
+                  onClick={handleCopyCa}
+                  className="inline-flex items-center gap-2.5 rounded border border-[#273142] bg-[#0B0E13]/90 px-4 py-3 font-mono text-xs text-[#D5DFEC] transition-colors hover:border-[#41516B] hover:text-white cursor-pointer"
+                >
+                  <span className="text-[#78859A]">CA</span>
+                  <span>{PROTOCOL_CONFIG.contractDisplayShort}</span>
+                  {copied ? (
+                    <span className="inline-flex items-center gap-1 text-[#38F2D1]">
+                      <Check className="h-3.5 w-3.5" />
+                      Copied
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-[#8592A6]">
+                      <Copy className="h-3.5 w-3.5" />
+                      Copy
+                    </span>
+                  )}
+                </button>
+              ) : null}
 
               <a
                 href="#simulator"
@@ -1149,15 +1086,12 @@ export function HeroFaultMap({
               )}
             </div>
 
-            {/* Interactive hint + Pre-launch candor */}
+            {/* Interactive hint */}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-[#727F94]">
               <span className="inline-flex items-center gap-1.5 text-[#38F2D1]/90">
                 <MousePointerClick className="h-3.5 w-3.5" />
                 Move cursor or click map to fire seismic shockwaves
               </span>
-              {!PROTOCOL_CONFIG.isLive && (
-                <span>· Pre-launch simulation telemetry active.</span>
-              )}
             </div>
           </motion.div>
 

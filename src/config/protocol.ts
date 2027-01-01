@@ -8,14 +8,13 @@ export const PROTOCOL_CONFIG = {
 
   /**
    * LAUNCH SWITCH:
-   * Paste your real Solana mint address below and set `isLive: true` when launching.
-   * Every button, badge, and Solscan link on the site updates automatically.
+   * Paste your real Solana mint address below after launch.
+   * When empty, no placeholder CA is shown anywhere on the site.
    */
   isLive: false,
-  contractAddress: "FAULt7x9K2mPq8vN4wR3cZ6yB5dH1jL8sT9eXpump",
-  contractDisplayShort: "FAULt7…eXpump",
-  launchedLabel: "Pre-launch telemetry sandbox · Solana Mainnet ready",
-  liveLabel: "Live on pump.fun · Autonomous fee engine active",
+  contractAddress: "",
+  contractDisplayShort: "",
+  statusLabel: "Solana Seismic Engine · Autonomous Fee Protocol",
 
   links: {
     buyUrl: "https://pump.fun",

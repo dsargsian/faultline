@@ -68,7 +68,7 @@ export function TelemetryBar({ telemetry }: TelemetryBarProps) {
             <span>
               {PROTOCOL_CONFIG.isLive
                 ? "Live Solana On-Chain Telemetry"
-                : "Synchronized Seismic Telemetry (Sandbox Mode)"}
+                : "Seismic Protocol Telemetry · Interactive Model"}
             </span>
           </div>
           <span className="font-mono text-[11px] text-[#637085]">

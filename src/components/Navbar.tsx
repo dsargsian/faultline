@@ -62,23 +62,25 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="hidden items-center gap-2.5 lg:flex">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded border border-[#1F2632] bg-[#0E1116] px-2.5 py-1.5 font-mono text-xs text-[#C6D0DF] transition-colors hover:border-[#344055] hover:text-white cursor-pointer"
-            title="Copy Contract Address"
-          >
-            <span className="text-[#6F7C91]">CA</span>
-            <span>{PROTOCOL_CONFIG.contractDisplayShort}</span>
-            {copied ? (
-              <span className="inline-flex items-center gap-1 text-[#38F2D1]">
-                <Check className="h-3.5 w-3.5" />
-                Copied
-              </span>
-            ) : (
-              <Copy className="h-3.5 w-3.5 text-[#8592A6]" />
-            )}
-          </button>
+          {PROTOCOL_CONFIG.contractAddress ? (
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded border border-[#1F2632] bg-[#0E1116] px-2.5 py-1.5 font-mono text-xs text-[#C6D0DF] transition-colors hover:border-[#344055] hover:text-white cursor-pointer"
+              title="Copy Contract Address"
+            >
+              <span className="text-[#6F7C91]">CA</span>
+              <span>{PROTOCOL_CONFIG.contractDisplayShort}</span>
+              {copied ? (
+                <span className="inline-flex items-center gap-1 text-[#38F2D1]">
+                  <Check className="h-3.5 w-3.5" />
+                  Copied
+                </span>
+              ) : (
+                <Copy className="h-3.5 w-3.5 text-[#8592A6]" />
+              )}
+            </button>
+          ) : null}
 
           <a
             href={PROTOCOL_CONFIG.links.buyUrl}
@@ -117,16 +119,18 @@ export function Navbar() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-[#1F2632] pt-3">
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="flex items-center justify-between rounded border border-[#1F2632] bg-[#0E1116] px-3 py-2 font-mono text-xs text-[#C6D0DF]"
-              >
-                <span>CA {PROTOCOL_CONFIG.contractDisplayShort}</span>
-                <span className="text-[#E2FF32]">
-                  {copied ? "Copied" : "Copy"}
-                </span>
-              </button>
+              {PROTOCOL_CONFIG.contractAddress ? (
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="flex items-center justify-between rounded border border-[#1F2632] bg-[#0E1116] px-3 py-2 font-mono text-xs text-[#C6D0DF]"
+                >
+                  <span>CA {PROTOCOL_CONFIG.contractDisplayShort}</span>
+                  <span className="text-[#E2FF32]">
+                    {copied ? "Copied" : "Copy"}
+                  </span>
+                </button>
+              ) : null}
               <a
                 href={PROTOCOL_CONFIG.links.buyUrl}
                 target="_blank"
